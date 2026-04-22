@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+.env
+.env.*
+.DS_Store
+apps/web/vite.config.js
+codex_vm_key
+codex_vm_key.pub

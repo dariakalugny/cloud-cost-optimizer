@@ -1,0 +1,69 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+  ceo-agent:
+    image: alpine:3.20
+    command: ["sh", "-c", "echo CEO agent ready for product and savings decisions && tail -f /dev/null"]
+    profiles: ["agents"]
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+
+  cro-agent:
+    image: alpine:3.20
+    command: ["sh", "-c", "echo CRO agent ready for growth, customer value, and ROI tracking && tail -f /dev/null"]
+    profiles: ["agents"]
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+
+  cto-agent:
+    image: alpine:3.20
+    command: ["sh", "-c", "echo CTO agent ready for architecture and release governance && tail -f /dev/null"]
+    profiles: ["agents"]
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+
+  finops-agent:
+    image: alpine:3.20
+    command: ["sh", "-c", "echo FinOps agent ready for cost analysis and savings rules && tail -f /dev/null"]
+    profiles: ["agents"]
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+
+  engineer-agent:
+    image: node:22-alpine
+    command: ["sh", "-c", "echo Software engineer agent ready for app changes and tests && tail -f /dev/null"]
+    profiles: ["agents"]
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+
+  devops-agent:
+    image: docker:27-cli
+    command: ["sh", "-c", "echo DevOps agent ready for CI/CD and deployment automation && tail -f /dev/null"]
+    profiles: ["agents"]
+    volumes:
+      - ./:/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+    working_dir: /workspace

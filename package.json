@@ -1,0 +1,19 @@
+{
+  "name": "cloud-cost-optimizer",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces",
+    "dev:api": "npm run dev -w @cloud-cost-optimizer/api",
+    "dev:web": "npm run dev -w @cloud-cost-optimizer/web"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
